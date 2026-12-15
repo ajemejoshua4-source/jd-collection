@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #064e3b;
+  --color-brand-deep: #022c22;
+  --color-gold: #d6b779;
+  --color-ivory: #faf8f2;
+  --color-paper: #ffffff;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-brand-deep antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-brand text-ivory;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility eyebrow {
+  @apply font-sans text-xs font-medium uppercase tracking-[0.28em];
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 px-8 font-sans text-xs font-semibold uppercase tracking-[0.22em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply bg-brand text-ivory hover:bg-brand-deep;
+}
+
+@utility btn-outline {
+  @apply border border-brand-deep/80 text-brand-deep hover:bg-brand-deep hover:text-ivory;
+}
+
+@utility btn-light {
+  @apply bg-ivory text-brand-deep hover:bg-gold;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
